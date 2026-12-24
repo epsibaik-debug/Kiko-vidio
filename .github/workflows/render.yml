@@ -15,7 +15,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y ffmpeg unzip
           mkdir -p project output
           unzip -o *.zip -d project
-          cd "project/Kiko Turun ke Desa"
+          cd "project/Perkenalan Dimas"
           cat package.json
           cat .github/workflows/render.yml || true
           cat src/Root.tsx || true
