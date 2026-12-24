@@ -15,7 +15,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y ffmpeg unzip
           mkdir -p project output
           unzip -o *.zip -d project
-          cd project/kiko
+          cd "project/Perkenalan kiko"
           cat package.json
           cat .github/workflows/render.yml || true
           cat src/Root.tsx || true
