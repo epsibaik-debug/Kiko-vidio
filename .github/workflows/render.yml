@@ -21,7 +21,7 @@ jobs:
           cat src/Root.tsx || true
           npm install  --legacy-peer-deps
           echo '{"compilerOptions":{"target":"ES2018","module":"commonjs","jsx":"react-jsx","strict":true,"esModuleInterop":true,"skipLibCheck":true,"moduleResolution":"node"},"exclude":["node_modules"]}' > tsconfig.json
-          sed -i 's|out/kiko.mp4|out/kiko.mp4 --gl=angle|' package.json
+          sed -i 's|out/kiko.mp4|out/kiko.mp4 --gl=swangle|' package.json
           npm run render || npx remotion compositions src/index.ts || true
           cd ../..
           find project -name "*.mp4" -exec cp {} output/ \; || true
