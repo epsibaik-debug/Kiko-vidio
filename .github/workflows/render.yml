@@ -24,7 +24,7 @@ jobs:
           sed -i 's|out/kiko.mp4|out/kiko.mp4 --gl=swangle|' package.json
           npm run render || npx remotion compositions src/index.ts || true
           cd ../..
-          find project -name "*.mp4" -exec cp {} output/ \; || true ; DIMAS=$(ls ElevenLabs_*14_08*.mp3); IBU=$(ls ElevenLabs_*14_13*.mp3); VIDEO=$(ls output/*.mp4 | head -1); ffmpeg -y -i "$VIDEO" -i "$DIMAS" -i "$DIMAS" -i "$IBU" -filter_complex "[1:a]atrim=0:12,adelay=1000|1000[a1];[2:a]atrim=12,asetpts=PTS-STARTPTS,adelay=22000|22000[a2];[3:a]adelay=26000|26000[a3];[a1][a2][a3]amix=inputs=3:duration=longest:normalize=0[aout]" -map 0:v -map "[aout]" -c:v copy -c:a aac -shortest output/dimas-bersuara.mp4
+          find project -name "*.mp4" -exec cp {} output/ \; || true ; DIMAS=$(ls ElevenLabs_*14_08*.mp3); IBU=$(ls ElevenLabs_*14_13*.mp3); VIDEO=$(ls output/*.mp4 | head -1); ffmpeg -y -i "$VIDEO" -i "$DIMAS" -i "$DIMAS" -i "$IBU" -filter_complex "[1:a]atrim=0:9.5,adelay=1000|1000[a1];[2:a]atrim=9.5,asetpts=PTS-STARTPTS,adelay=31000|31000[a2];[3:a]adelay=26000|26000[a3];[a1][a2][a3]amix=inputs=3:duration=longest:normalize=0[aout]" -map 0:v -map "[aout]" -c:v copy -c:a aac -shortest output/dimas-bersuara.mp4
           ls -la output || true
       - uses: actions/upload-artifact@v4
         with:
