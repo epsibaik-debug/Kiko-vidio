@@ -7,18 +7,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - name: Unzip dan render
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg unzip
           mkdir -p project output
-          unzip -o "*.zip" -d project || unzip -o *.zip -d project
-          find project -type f | head -n 100
-          cd project
-          if [ -f render.sh ]; then bash render.sh; fi
-          if [ -f render.py ]; then pip install -r requirements.txt || true; python render.py; fi
-          if [ -f package.json ]; then npm install; npm run render || npm start || true; fi
-          find . -name "*.mp4" -exec cp {} ../output/ \; || true
-          ls -la ../output || true
+          unzip -o *.zip -d project
+          cd project/kiko
+          cat package.json
+          cat .github/workflows/render.yml || true
+          cat src/Root.tsx || true
+          npm install
+          npm run render || npx remotion compositions src/index.ts || true
+          cd ../..
+          find project -name "*.mp4" -exec cp {} output/ \; || true
+          ls -la output || true
       - uses: actions/upload-artifact@v4
         with:
           name: kiko-video
