@@ -19,7 +19,7 @@ jobs:
           cat package.json
           cat .github/workflows/render.yml || true
           cat src/Root.tsx || true
-          npm install
+          npm install  --legacy-peer-deps
           npm run render || npx remotion compositions src/index.ts || true
           cd ../..
           find project -name "*.mp4" -exec cp {} output/ \; || true
