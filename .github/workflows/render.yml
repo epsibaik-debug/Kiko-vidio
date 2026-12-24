@@ -16,7 +16,6 @@ jobs:
           mkdir -p project output
           unzip -o *.zip -d project
           cd "project/Perkenalan kiko Benar"
-          python3 -c "open('src/timing.json','r+').truncate(798)"
           cat package.json
           cat .github/workflows/render.yml || true
           cat src/Root.tsx || true
